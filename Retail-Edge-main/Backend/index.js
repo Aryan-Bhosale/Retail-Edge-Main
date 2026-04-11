@@ -450,10 +450,11 @@ router.get("/product-wise", async (req, res) => {
 
 
 
+// Change your route to this:
 router.get("/", async (req, res) => {
   try {
     const sales = await Sales.find()
-      .populate("staff", "name email"); // populate staff name
+      .populate("staff", "fullname email role"); // ✅ Added fullname and role
     res.json(sales);
   } catch (err) {
     res.status(500).json({ message: err.message });

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { motion } from "framer-motion";
 import {
   BarChart,
   Bar,
@@ -11,7 +12,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import "animate.css";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -30,7 +30,6 @@ const Home = () => {
         axios.get("http://localhost:5000/api/sales"),
         axios.get("http://localhost:5000/api/products"),
       ]);
-
       setSales(salesRes.data);
       setProducts(productRes.data);
     } catch (error) {
@@ -40,165 +39,152 @@ const Home = () => {
 
   const totalRevenue = sales.reduce((sum, s) => sum + (s.total || 0), 0);
 
+  // Locked Light Theme Palette
+  const theme = {
+    bg: "#f8fafc",
+    card: "rgba(255, 255, 255, 0.9)",
+    text: "#1e293b",
+    subtext: "#64748b",
+    border: "rgba(0, 0, 0, 0.05)",
+    hero: "radial-gradient(circle at top right, #e0e7ff, #f8fafc)"
+  };
+
   return (
     <>
-      {/* Inline Styles */}
       <style>{`
-        body {
-          background: #f4f7fb;
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body { 
+          background: ${theme.bg}; 
+          color: ${theme.text};
+          font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        .hero {
-          background: linear-gradient(135deg, #1d2671, #c33764);
-          color: white;
-          padding: 100px 0;
-          perspective: 1000px;
+        .glass-card {
+          background: ${theme.card};
+          backdrop-filter: blur(10px);
+          border: 1px solid ${theme.border};
+          border-radius: 24px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+          transition: transform 0.3s ease;
         }
 
-        .hero img {
-          animation: float3d 6s ease-in-out infinite;
+        .hero-gradient {
+          background: ${theme.hero};
+          padding: 100px 0 60px;
         }
 
-        @keyframes float3d {
-          0% { transform: translateY(0) rotateX(0); }
-          50% { transform: translateY(-18px) rotateX(6deg); }
-          100% { transform: translateY(0) rotateX(0); }
+        .stat-value {
+          background: linear-gradient(to right, #6366f1, #ec4899);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-weight: 800;
         }
 
-        .card-3d {
-          border-radius: 20px;
-          transition: transform 0.4s ease, box-shadow 0.4s ease;
-          transform-style: preserve-3d;
-        }
-
-        .card-3d:hover {
-          transform: translateY(-14px) rotateX(6deg) rotateY(-6deg);
-          box-shadow: 0 30px 60px rgba(0,0,0,0.2);
-        }
-
-        .icon-3d {
-          transition: transform 0.4s ease;
-        }
-
-        .card-3d:hover .icon-3d {
-          transform: translateZ(30px) scale(1.15);
-        }
-
-        .kpi-card {
-          background: linear-gradient(135deg, #ffffff, #f1f4ff);
-        }
-
-        .chart-card {
-          background: linear-gradient(135deg, #ffffff, #eef7f1);
-          border-radius: 20px;
+        .text-secondary-custom {
+          color: ${theme.subtext} !important;
         }
       `}</style>
 
       <Navbar />
 
       {/* Hero Section */}
-      <section className="hero text-center mt-5 shadow">
+      <section className="hero-gradient text-center">
         <div className="container">
-          <h1 className="display-5 fw-bold animate__animated animate__fadeInDown">
-            Welcome to Retail Edge 🛍️
-          </h1>
-          <p className="lead mt-3 animate__animated animate__fadeInUp">
-            A smarter way to manage inventory, staff & sales
-          </p>
-
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/3187/3187880.png"
-            alt="Dashboard"
-            width="230"
-            className="mt-4"
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3">
+              Retail Edge
+            </span>
+            <h1 className="display-4 fw-bold mb-4 text-dark">
+              Intelligence Behind Your <br />
+              <span className="stat-value">Retail Empire</span>
+            </h1>
+            <p className="lead text-secondary-custom mx-auto mb-5" style={{ maxWidth: '600px' }}>
+              Real-time insights and automated inventory management.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="container my-5">
-        <h2 className="text-center fw-bold mb-4">Key Features</h2>
-        <div className="row g-4">
+      <div className="container py-4">
+        {/* KPI Section */}
+        <div className="row g-4 mb-5">
           {[
-            {
-              title: "Product Management",
-              text: "Add, update, and track inventory effortlessly.",
-              img: "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
-            },
-            {
-              title: "Admin & Staff Access",
-              text: "Role-based access for smooth operations.",
-              img: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
-            },
-            {
-              title: "Smart Billing",
-              text: "Accurate billing with real-time sales tracking.",
-              img: "https://cdn-icons-png.flaticon.com/512/1170/1170576.png",
-            },
-          ].map((f, i) => (
-            <div className="col-md-4" key={i}>
-              <div className="card card-3d h-100 border-0 text-center p-4">
-                <img
-                  src={f.img}
-                  width="100"
-                  className="icon-3d mx-auto"
-                  alt={f.title}
-                />
-                <h5 className="fw-bold mt-3">{f.title}</h5>
-                <p className="text-muted">{f.text}</p>
-              </div>
+            { label: "Total Revenue", value: `₹${totalRevenue.toLocaleString()}` },
+            { label: "Products Catalog", value: products.length },
+            { label: "Total Sales", value: sales.length },
+          ].map((kpi, idx) => (
+            <div className="col-md-4" key={idx}>
+              <motion.div 
+                whileHover={{ y: -5 }}
+                className="glass-card p-4 text-center"
+              >
+                <h6 className="text-secondary-custom text-uppercase small fw-bold">{kpi.label}</h6>
+                <h2 className="stat-value display-6 mb-0">{kpi.value}</h2>
+              </motion.div>
             </div>
           ))}
         </div>
-      </section>
 
-      {/* Chart */}
-      <section className="container my-5">
-        <h2 className="text-center fw-bold mb-4">
-          Real-Time Stock Analytics
-        </h2>
+        {/* Analytics & Features Grid */}
+        <div className="row g-4">
+          <div className="col-lg-8">
+            <div className="glass-card p-4 h-100">
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h4 className="fw-bold mb-0">Stock Inventory</h4>
+              </div>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={products.slice(0, 8)}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                  <XAxis dataKey="name" stroke={theme.subtext} fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke={theme.subtext} fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#fff', 
+                      borderColor: '#e2e8f0',
+                      borderRadius: '12px',
+                      color: theme.text
+                    }}
+                  />
+                  <Bar dataKey="quantity" fill="#6366f1" radius={[6, 6, 0, 0]} barSize={35} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
 
-        <div className="card chart-card shadow p-4">
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart
-              data={products.map((p) => ({
-                name: p.name,
-                quantity: p.quantity,
-              }))}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="quantity" fill="#20c997" radius={[10, 10, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+          <div className="col-lg-4">
+            <div className="d-flex flex-column gap-4 h-100">
+              {[
+                { title: "Smart Billing", icon: "💳", color: "bg-warning", desc: "Process payments" },
+                { title: "Inventory", icon: "📦", color: "bg-info", desc: "Live stock tracking" }
+              ].map((item, idx) => (
+                <motion.div 
+                  key={idx}
+                  whileHover={{ x: 10 }}
+                  className="glass-card p-3 d-flex align-items-center shadow-sm"
+                  style={{ cursor: 'pointer' }}
+                >
+                  <div className={`${item.color} bg-opacity-20 p-3 rounded-4 me-3 fs-4`}>{item.icon}</div>
+                  <div>
+                    <h6 className="mb-0 fw-bold">{item.title}</h6>
+                    <small className="text-secondary-custom">{item.desc}</small>
+                  </div>
+                </motion.div>
+              ))}
+              
+              <div className="glass-card p-4 mt-auto" style={{ background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)', color: 'white' }}>
+                <h6 className="fw-bold">Resources</h6>
+                <p className="small text-white text-opacity-75">Check our documentation for advanced settings.</p>
+                <button className="btn btn-light btn-sm w-100 rounded-pill fw-bold">Open Docs</button>
+              </div>
+            </div>
+          </div>
         </div>
-
-        {/* KPIs */}
-        <div className="row text-center mt-5">
-          <div className="col-md-4 mb-3">
-            <div className="card kpi-card card-3d border-0 py-4">
-              <h6 className="text-primary fw-bold">Total Products</h6>
-              <p className="fs-3 fw-semibold">{products.length}</p>
-            </div>
-          </div>
-          <div className="col-md-4 mb-3">
-            <div className="card kpi-card card-3d border-0 py-4">
-              <h6 className="text-success fw-bold">Total Sales</h6>
-              <p className="fs-3 fw-semibold">{sales.length}</p>
-            </div>
-          </div>
-          <div className="col-md-4 mb-3">
-            <div className="card kpi-card card-3d border-0 py-4">
-              <h6 className="text-danger fw-bold">Total Revenue</h6>
-              <p className="fs-3 fw-semibold">
-                ₹{totalRevenue.toLocaleString()}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </>
   );
 };

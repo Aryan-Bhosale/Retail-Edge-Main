@@ -55,6 +55,7 @@ const Registration = () => {
         email: "",
         password: "",
         role: "",
+        
       });
 
       // optional redirect
