@@ -42,12 +42,12 @@ const Report = () => {
       try {
         const token = localStorage.getItem("token");
 
-        const salesRes = await axios.get("http://localhost:5000/api/sales", {
+        const salesRes = await axios.get("https://retail-edge-1ek4.onrender.com/api/sales", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         const productsRes = await axios.get(
-          "http://localhost:5000/api/products"
+          "https://retail-edge-1ek4.onrender.com/api/products"
         );
 
         setSales(salesRes.data);

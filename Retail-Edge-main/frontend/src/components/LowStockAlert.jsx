@@ -51,7 +51,7 @@ const LowStockAlert = () => {
     const fetchLowStock = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:5000/api/products/low-stock"
+          "https://retail-edge-1ek4.onrender.com/api/products/low-stock"
         );
 
         setLowStock(res.data);

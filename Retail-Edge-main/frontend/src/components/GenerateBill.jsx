@@ -135,7 +135,7 @@ const GenerateBill = () => {
         taxRate,
       };
 
-      const res = await axios.post("http://localhost:5000/api/bills", billData);
+      const res = await axios.post("https://retail-edge-1ek4.onrender.com/api/bills", billData);
       toast.success("Bill saved successfully!");
       console.log(res.data);
     } catch (err) {

@@ -57,7 +57,7 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const res = await axios.post("http://localhost:5000/api/login", {
+      const res = await axios.post("https://retail-edge-1ek4.onrender.com/api/login", {
         email,
         password,
       });

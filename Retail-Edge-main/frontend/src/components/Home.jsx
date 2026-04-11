@@ -27,8 +27,8 @@ const Home = () => {
   const fetchData = async () => {
     try {
       const [salesRes, productRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/sales"),
-        axios.get("http://localhost:5000/api/products"),
+        axios.get("https://retail-edge-1ek4.onrender.com/api/sales"),
+        axios.get("https://retail-edge-1ek4.onrender.com/api/products"),
       ]);
       setSales(salesRes.data);
       setProducts(productRes.data);

@@ -17,7 +17,7 @@ const AddProduct = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/products");
+      const res = await axios.get("https://retail-edge-1ek4.onrender.com");
       setProducts(res.data);
     } catch {
       toast.error("Failed to load products");

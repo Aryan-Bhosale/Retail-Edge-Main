@@ -22,8 +22,8 @@ const StaffDashboard = () => {
     const fetchData = async () => {
       try {
         const [prodRes, salesRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/products"),
-          axios.get("http://localhost:5000/api/sales"),
+          axios.get("https://retail-edge-1ek4.onrender.com/api/products"),
+          axios.get("https://retail-edge-1ek4.onrender.com/api/sales"),
         ]);
         
         const productsData = prodRes.data || [];

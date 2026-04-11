@@ -93,8 +93,8 @@ const Cart = () => {
       try {
         const token = localStorage.getItem("token");
         const [prodRes, salesRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/products"),
-          axios.get("http://localhost:5000/api/sales", {
+          axios.get("https://retail-edge-1ek4.onrender.com/api/products"),
+          axios.get("https://retail-edge-1ek4.onrender.com/api/sales", {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
@@ -158,7 +158,7 @@ const Cart = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/api/sales",
+        "https://retail-edge-1ek4.onrender.com/api/sales",
         {
           customer: { ...customer, name: "Walk-in" },
           items: cart,
@@ -174,8 +174,8 @@ const Cart = () => {
       setProductQtys({});
       
       const [prodRes, salesRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/products"),
-        axios.get("http://localhost:5000/api/sales", {
+        axios.get("https://retail-edge-1ek4.onrender.com/api/products"),
+        axios.get("https://retail-edge-1ek4.onrender.com/api/sales", {
             headers: { Authorization: `Bearer ${token}` }
         })
       ]);

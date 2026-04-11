@@ -46,7 +46,7 @@ const Registration = () => {
     try {
       setLoading(true);
 
-      await axios.post("http://localhost:5000/api/register", formData);
+      await axios.post("https://retail-edge-1ek4.onrender.com/api/register", formData);
 
       toast.success("User registered successfully 🎉");
 

@@ -15,7 +15,7 @@ const ManageAdmin = () => {
     const fetchAdmin = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://localhost:5000/api/me", {
+        const res = await axios.get("https://retail-edge-1ek4.onrender.com/api/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -45,7 +45,7 @@ const ManageAdmin = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        "http://localhost:5000/api/me",
+        "https://retail-edge-1ek4.onrender.com/api/me",
         {
           fullname: admin.fullname,
           email: admin.email,
