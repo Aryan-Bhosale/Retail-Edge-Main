@@ -61,7 +61,7 @@ const LowStockAlert = () => {
           toast.warning(
             `⚠️ Low Stock: ${item.name} — Quantity: ${item.quantity}`,
             {
-              autoClose: 5000, // 5 seconds
+              autoClose: 100000, // 5 seconds
               pauseOnHover: true,
               closeOnClick: true,
             }
